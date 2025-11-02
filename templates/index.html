@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube Scout — Videos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient mb-4" style="background: linear-gradient(90deg,#0f1720,#071b2a);">
+      <div class="container-fluid">
+        <button class="btn btn-outline-light me-2 d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#historyOffcanvas" aria-controls="historyOffcanvas">
+          ☰
+        </button>
+        <!-- no extra toggler: mobile search shown below header -->
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <span class="brand-mark me-2">YS</span>
+          <div>
+            <div style="font-weight:700">YouTube Scout</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.6)">Discover & curate videos</div>
+          </div>
+        </a>
+
+        <div id="navbarSearch" class="collapse navbar-collapse justify-content-center">
+          <form id="searchForm" class="d-flex w-100" role="search" onsubmit="return false;" style="max-width:800px;">
+            <input id="q" class="form-control me-2" type="search" placeholder="Search videos (eg: ancient history)" aria-label="Search">
+            <button id="searchBtn" class="btn btn-warning text-dark" type="submit">Search</button>
+          </form>
+        </div>
+
+        <!-- history is visible in the left sidebar on large screens; desktop header button removed -->
+        <div class="ms-2">
+          <button id="settingsBtn" class="btn btn-outline-light" type="button" data-bs-toggle="modal" data-bs-target="#settingsModal">
+            ⚙️
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile-only search bar (visible on small and medium devices) -->
+    <div class="d-lg-none p-3 bg-transparent">
+      <form id="searchFormMobile" class="d-flex" role="search" onsubmit="return false;">
+        <input id="qMobile" class="form-control me-2" type="search" placeholder="Search videos (eg: ancient history)" aria-label="Search">
+        <button id="searchBtnMobile" class="btn btn-warning text-dark" type="submit">Search</button>
+      </form>
+    </div>
+
+    <main class="container">
+      <div class="row mb-3">
+        <div class="col-12">
+          <div id="status" class="text-muted">Showing local candidates. Use search to query YouTube via scout.</div>
+          
+      </div>
+
+      <div class="row">
+        <aside id="leftSidebar" class="col-12 col-lg-3 mb-3 d-none d-lg-block">
+          <div class="card p-3 h-100">
+            <h6 class="mb-2">Search History</h6>
+            <div class="mb-2 d-flex">
+              <button id="clearHistory" class="btn btn-sm btn-danger me-2">Clear</button>
+              <button id="refreshHistory" class="btn btn-sm btn-secondary">Refresh</button>
+            </div>
+            <div id="historyList" class="list-group list-group-flush"></div>
+          </div>
+        </aside>
+
+        <div id="grid" class="col-12 col-lg-9 row g-3"></div>
+      </div>
+    </main>
+
+    <!-- History offcanvas -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="historyOffcanvas" aria-labelledby="historyOffcanvasLabel">
+      <div class="offcanvas-header">
+        <h5 id="historyOffcanvasLabel">Search History</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <div class="mb-2 d-flex">
+          <button id="clearHistoryMobile" class="btn btn-sm btn-danger me-2">Clear</button>
+          <button id="refreshHistoryMobile" class="btn btn-sm btn-secondary">Refresh</button>
+        </div>
+        <div id="historyListMobile" class="list-group list-group-flush"></div>
+      </div>
+    </div>
+    <!-- Settings modal -->
+    <div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header">
+            <h5 class="modal-title" id="settingsModalLabel">Search settings</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="settingsForm">
+              <!-- default query removed: search box on home page is used for queries -->
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Max videos to inspect</label>
+                  <input id="cfg_max_videos" type="number" min="1" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Minimum view count</label>
+                  <input id="cfg_min_views" type="number" min="0" class="form-control">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Watermark keywords (comma separated)</label>
+                <input id="cfg_watermarks" class="form-control" placeholder="watermark,logo,©">
+                <div class="form-text">Results containing any of these words in title/description will be filtered out.</div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button id="saveSettings" type="button" class="btn btn-warning text-dark">Save settings</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+  </html>

@@ -1,0 +1,5 @@
+# python 3.8+ recommended
+python -m venv venv && source venv/bin/activate  # win: venv\Scripts\activate
+pip install yt-dlp google-api-python-client google-auth-oauthlib google-auth-httplib2 mutagen
+pip install mediapipe opencv-python
+pip install Flask flask-cors
